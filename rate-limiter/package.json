@@ -1,0 +1,23 @@
+{
+  "name": "rate-limiter",
+  "version": "1.0.0",
+  "description": "This is rate limiter based on token bucket algorithm",
+  "homepage": "https://github.com/gnagpal7030/rate-limiter-mern#readme",
+  "bugs": {
+    "url": "https://github.com/gnagpal7030/rate-limiter-mern/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gnagpal7030/rate-limiter-mern.git"
+  },
+  "license": "ISC",
+  "author": "Gaurav Nagpal",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
