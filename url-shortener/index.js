@@ -2,7 +2,6 @@ import 'dotenv/config';
 import express from "express";
 import connectDB from "./database/mongodb.js"
 import urlRoutes from "./routes/url.js";
-import cors from "cors";
 
 connectDB();
 

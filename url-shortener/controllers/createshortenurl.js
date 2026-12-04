@@ -24,10 +24,10 @@ export default class UrlController {
             // check if the url being passed already exists. 
             // if it does, returned the shortened url.
 
-            let existingUrl = await urlModel.findOne({ originalURL });
+            let existingUrl = await urlModel.findOne({ original_url: originalURL });
             if (existingUrl) {
                 return res.json({
-                    shortUrl: `${process.env.BASE_URL || "http://localhost:8080"}/${existingUrl.shortUrl
+                    shortUrl: `${process.env.BASE_URL ?? "http://localhost:8080"}/${existingUrl.short_url
                         }`,
                 });
             }
@@ -35,12 +35,12 @@ export default class UrlController {
             // if passed url doesn't exist, shorten and save it to the db
 
             const shortUrl = nanoid(6); // returns 6 digit id
-            const newUrl = await urlModel.create({ original_url: originalURL, short_url: shortUrl });
+            const newUrl = await urlModel.insertOne({ original_url: originalURL, short_url: shortUrl });
 
             // appened base_url to the short URL and return the shortened url to the user
 
             res.json({
-                shortUrl: `${process.env.BASE_URL || "http://localhost:8080"}/${newUrl.short_url}`,
+                shortUrl: `${process.env.BASE_URL ?? "http://localhost:8080"}/${newUrl.short_url}`,
             });
         } catch (error) {
             res.status(500).json({ error: `Server error: ${error.message}` });
@@ -52,7 +52,7 @@ export default class UrlController {
         try {
 
             //get the shortUrl id from the request
-            const { shortUrl } = req.params;
+            const shortUrl = req.params.shortUrl;
             const urlDoc = await urlModel.findOne({ short_url: shortUrl });
 
             if (!urlDoc) {
@@ -73,7 +73,7 @@ export default class UrlController {
     // This is to get all shortened urls
     static async getAllUrls(req, res) {
         try {
-            const urls = await urlModel.find().sort({ createdAt: -1 });
+            const urls = await urlModel.find().sort({ created_at: "desc" });
             res.json(urls);
         } catch (error) {
             res.status(500).json({ error: `Server error: ${error.message}` });
